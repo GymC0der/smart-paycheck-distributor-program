@@ -1,97 +1,111 @@
-# SmartPay — Blockchain Payroll
+# 💸 SmartPay — Decentralized Payroll System
 
-A responsive, dependency-free dashboard built for Roshan Sinha's [smart-paycheck-distributor-program](https://github.com/GymC0der/smart-paycheck-distributor-program). The dashboard uses the same methods and public getters as the original Solidity Payroll contract.
+![Solidity](https://img.shields.io/badge/Solidity-Smart_Contracts-363636?style=for-the-badge&logo=solidity)
+![Ethereum](https://img.shields.io/badge/Ethereum-Sepolia-627EEA?style=for-the-badge&logo=ethereum)
+![MetaMask](https://img.shields.io/badge/Wallet-MetaMask-F6851B?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel)
 
-## Run locally
+### Rethinking payroll through blockchain technology.
 
-1. Extract the ZIP.
-2. Open index.html in a browser for a local demo, or use a static server (recommended for wallet extensions).
-3. To start a static server, open a terminal in this folder and run:
+SmartPay is a decentralized payroll management application designed to simplify employee salary distribution using Ethereum smart contracts. It connects employers and employees through a transparent blockchain-based payment system, reducing dependence on traditional payment intermediaries.
 
-       python -m http.server 8000
+🌐 **[Explore Live Application](https://smartpayvercel.vercel.app/)**
 
-   Visit http://localhost:8000.
+---
 
-The landing mode is a local simulation. It starts with three fictional workers and 5 simulated ETH. Add, edit and remove workers, deposit simulated funds, run eligible payroll, advance the demo clock by 30 days and export activity. Demo state is stored locally in the current browser. The reset button returns the demo to its initial state.
+## 🚀 Key Features
 
-## Connect to Ethereum Sepolia
+- Blockchain-based salary distribution
+- Employer and employee wallet integration
+- Smart contract-driven payroll management
+- MetaMask authentication and transaction authorization
+- Transparent and verifiable payment transactions
+- Ethereum Sepolia testnet integration
+- Web-based payroll dashboard
 
-Use this mode only with test ETH. Neither the frontend nor its demo stores a private key or seed phrase. A compatible injected Ethereum wallet is required (for example MetaMask's desktop extension or its in-app browser on mobile).
+## 💡 Problem Statement
 
-1. Open https://remix.ethereum.org.
-2. Create payment.sol using the included contracts/payment.sol file (original contract logic, reformatted).
-3. For a quicker demonstration, use contracts/PayrollQuickTest.sol instead. It preserves the original interface and uses a 60-second interval instead of 30 days.
-4. Compile using a compatible Solidity compiler (0.8.17 or later within 0.8.x).
-5. Select the injected wallet provider in Deploy & Run Transactions. Switch your wallet to Ethereum Sepolia. Fund the wallet with test ETH from a reputable Sepolia faucet.
-6. Deploy the chosen contract in Remix and confirm the transaction in your wallet. Copy its deployed address.
-7. Open SmartPay and scroll to Contract settings. Paste the deployed address, select the matching interval, then click Connect on Sepolia. The connected wallet must be the deployer/owner to manage worker records and deposit funds.
-8. Register a test worker wallet with a small positive monthly salary in test ETH. Deposit enough test ETH into the contract.
-9. Wait the configured interval and click Refresh. Click Run payroll when the worker is eligible. Confirm in your wallet.
-10. Inspect the Activity transaction link and verify the receiving test wallet balance.
+Traditional payroll systems often depend on centralized infrastructure, manual processing and multiple financial intermediaries. These dependencies can introduce delays, administrative overhead and difficulties in independently verifying payments.
 
-The address in the original README is available as a convenience in Contract settings. Its network, bytecode and current deployment have not been independently verified. Use a freshly deployed, reviewed test contract for predictable behavior. The app checks there is code at the address and reads expected ABI methods. These checks do not authenticate the code; the address must be trusted by the user. The app deliberately does not support Ethereum mainnet transactions.
+SmartPay explores how blockchain technology can make salary distribution more transparent and programmable.
 
-The payment interval selection only adjusts the dashboard's eligibility calculation; it does not change the contract on-chain. Choose the correct interval for your deployment. Data is fetched at the latest available block when connecting or refreshing.
+## ⚙️ How It Works
 
-## Vercel hosting
+1. The employer connects their MetaMask wallet.
+2. Employee wallet addresses and salary amounts are configured.
+3. The employer maintains sufficient funds for payroll.
+4. Salary distribution is initiated through the application.
+5. The smart contract executes the authorized payments.
+6. Employees receive funds in their wallets.
+7. Transactions can be independently verified on Sepolia Etherscan.
 
-Upload or commit the extracted folder contents to your own Git repository. In Vercel, import that repository, set Framework Preset to Other, and use the folder containing index.html as the root directory. No build command, server, environment variables, API keys or database are required. If you keep the files inside a nested folder, set the Root Directory to that folder. Deploy, then visit the generated HTTPS URL. For live mode, open the site in a browser with an injected wallet.
+## 🏗️ System Architecture
 
-The website itself does not deploy the contract; you deploy it separately in Remix. The existing GitHub repository has not been changed.
+```text
+Employer Dashboard
+        |
+        v
+   Web Application
+        |
+        v
+      MetaMask
+        |
+        v
+ Solidity Smart Contract
+        |
+        v
+ Ethereum Sepolia Network
+        |
+        v
+   Employee Wallets
+```
 
-## Contract interface
+## 🛠️ Technology Stack
 
-| Method | Purpose |
-| --- | --- |
-| owner() | Read employer address |
-| workerAddresses(index) | Enumerate worker addresses |
-| workers(address) | Read salary (wei) and last-paid timestamp |
-| getWorkerCount() | Read number of addresses |
-| getBalance() | Read available ETH |
-| setWorker(address,uint256) | Register or update worker salary |
-| removeWorker(address) | Remove worker record |
-| deposit() | Send ETH into contract |
-| payWorkers() | Trigger payment for eligible workers |
+| Technology | Purpose |
+|---|---|
+| Solidity | Smart contract development |
+| Ethereum | Decentralized transaction execution |
+| MetaMask | Wallet connection and authorization |
+| HTML, CSS & JavaScript | Frontend interface |
+| Sepolia | Blockchain testing environment |
+| Vercel | Application deployment |
 
-Live mode uses standard Ethereum JSON-RPC via the wallet's EIP-1193 provider. Wei conversion uses integer BigInt arithmetic and ABI calldata selectors are precomputed using Ethereum Keccak-256. The UI requests gas estimation before a transaction. Wallet confirmation remains necessary. A transaction appears pending until a successful receipt is observed.
+## 🌍 Potential Applications
 
-## Existing contract limitations
+- Startup payroll management
+- Freelancer and contractor payments
+- Remote workforce compensation
+- DAO contributor payments
+- Blockchain-based financial automation
 
-- payWorkers() is callable by anyone, while worker management and deposits are owner-only. Calling the payment function cannot change recipients or configured salaries.
-- Scheduling is manual. The contract cannot wake up by itself or guarantee payment at a fixed time.
-- The payment loop can revert in full if one worker cannot receive ETH or the contract runs out of funds. The loop cost also increases as the worker list grows.
-- Updating a worker resets the payment clock. The original contract does not validate a zero salary or zero worker address; the dashboard rejects both. Other callers could still bypass these frontend checks.
-- There is no withdrawal function. Never fund this educational contract with real ETH.
-- The contract emits no deposit, worker or payroll events. The activity panel records the transactions this browser submits for the selected address, and it is not a complete on-chain history. Pending receipts may require checking the transaction link if the wallet disconnects.
-- The demo timeline and amounts are simulated. The testnet interface reads the actual contract state. The simple dashboard accepts up to 250 workers to avoid excessive RPC calls.
-- The contract and frontend have not received a professional security audit. The design is for learning and portfolio demonstrations only.
+## 🔐 Blockchain Integration
 
-## Project structure
+SmartPay uses Ethereum smart contracts to execute payroll transactions. Blockchain records allow payments to be independently verified without relying solely on an organization's internal database.
 
-    index.html                       Dashboard
-    styles.css                       Responsive dark UI
-    app.js                           Demo and wallet integration
-    contracts/payment.sol            Original contract logic
-    contracts/PayrollQuickTest.sol   60-second test variant
-    tests/abi_selectors.py           Ethereum ABI selector verification
-    tests/test_logic.cjs             Offline demo and mock-wallet checks
-    tests/test_dashboard.py          Optional Chromium browser checks
+## 📌 Project Status
 
-## Verification
+Educational blockchain prototype deployed on the Ethereum Sepolia testnet.
 
-Run the offline tests with:
+The application demonstrates decentralized payroll concepts and is not intended for production financial operations or real-money salary distribution.
 
-    python tests/abi_selectors.py
-    node tests/test_logic.cjs
+## 🔮 Future Enhancements
 
-For browser checks, install Playwright and Chromium on your own computer:
+- Scheduled payroll execution
+- Stablecoin-based salary payments
+- Employee payment history dashboard
+- Multi-signature authorization
+- Payroll analytics
+- Smart contract security auditing
 
-    python -m pip install playwright
-    python -m playwright install chromium
-    python tests/test_dashboard.py
+## 👨‍💻 Developer
 
-The offline tests passed for demo workflows, ETH precision, ABI encoding, simulated contract state updates and receipts, and the wrong-network guard. Browser-render and live blockchain tests were unavailable in the build environment. No real testnet or mainnet transaction was submitted.
+**Roshan Sinha**
 
-## Credits
+Computer Science & Engineering
 
-Original Solidity project by Roshan Sinha. Frontend prepared as an educational extension.
+[Portfolio](https://roshansinhaportfolio.vercel.app/) | [LinkedIn](https://www.linkedin.com/in/roshansinha-tech/)
+
+---
+
+*Exploring the future of programmable financial systems through blockchain technology.*
