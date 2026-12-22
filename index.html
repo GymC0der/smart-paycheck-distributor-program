@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SmartPay — Blockchain Payroll</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="SmartPay overview"><span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4 35 14 20 23 5 14 20 4Z" fill="currentColor"/><path d="m5 20 15 9 15-9v7L20 36 5 27v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>SmartPay<small>PAYROLL ON CHAIN</small></span></a>
+    <div class="nav-caption">Workspace</div>
+    <nav aria-label="Dashboard navigation">
+      <a href="#overview" data-nav="overview" class="active"><span class="nav-icon">⌘</span>Overview</a>
+      <a href="#workers" data-nav="workers"><span class="nav-icon">♙</span>Workers</a>
+      <a href="#activity" data-nav="activity"><span class="nav-icon">↗</span>Activity</a>
+      <a href="#settings" data-nav="settings"><span class="nav-icon">⚙</span>Contract settings</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="chain-card"><span class="chain-symbol">◇</span><div><strong id="chainLabel">Demo workspace</strong><small id="chainNote">No real transactions</small></div><span class="dot"></span></div>
+      <a class="source" href="https://github.com/GymC0der/smart-paycheck-distributor-program" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+      <span class="footnote">Built by Roshan Sinha</span>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="topbar">
+      <div class="crumb">Workspace <span>/</span> <strong>Payroll</strong></div>
+      <div class="top-actions"><span class="mode-pill" id="modePill"><span class="dot"></span> Demo mode</span><button class="button outline" id="connectWallet"><span class="wallet-icon">▣</span> Connect wallet</button></div>
+    </header>
+    <div class="content">
+      <section id="overview" class="section">
+        <div class="heading"><div><p class="eyebrow">PAYROLL OVERVIEW</p><h1>Your payroll, in sync.</h1><p class="sub">Manage workers and distribute monthly salaries through your smart contract.</p></div><button class="button primary" data-action="add"><span>+</span> Add worker</button></div>
+        <div id="modeBanner" class="banner"><span class="banner-icon">◎</span><div><strong>Explore with demo data</strong><p>Try adding workers, depositing funds and running payroll. Demo balances are simulated.</p></div><button class="text-btn" id="demoAdvance">Advance 30 days →</button></div>
+        <div class="metrics">
+          <article class="metric main-metric"><div class="metric-top"><span>Contract balance</span><span class="metric-icon">◇</span></div><div class="metric-value" id="balance">—</div><div class="metric-foot">Available for payroll</div></article>
+          <article class="metric"><div class="metric-top"><span>Active workers</span><span class="metric-icon">♙</span></div><div class="metric-value" id="workerCount">—</div><div class="metric-foot">Registered addresses</div></article>
+          <article class="metric"><div class="metric-top"><span>Monthly commitment</span><span class="metric-icon">↗</span></div><div class="metric-value" id="monthly">—</div><div class="metric-foot">Total configured salary</div></article>
+          <article class="metric"><div class="metric-top"><span>Ready to pay</span><span class="metric-icon">◷</span></div><div class="metric-value" id="due">—</div><div class="metric-foot" id="dueFoot">Eligible salaries</div></article>
+        </div>
+        <div class="lower-grid">
+          <article class="panel funding"><div class="panel-heading"><div><h2>Payroll coverage</h2><p>Balance compared with monthly salary commitment</p></div><span id="coverageBadge" class="tag">—</span></div><div class="coverage"><div class="coverage-top"><strong id="coverageValue">—</strong><span id="coverageCaption">Monthly funding</span></div><div class="progress"><span id="coverageBar"></span></div><div class="coverage-labels"><span>0%</span><span>100%</span></div></div><div class="quick-actions"><button data-action="deposit" class="button outline"><span>↓</span> Deposit funds</button><button data-action="pay" class="button primary"><span>↗</span> Run payroll</button></div><p class="notice">Payments require a transaction. The contract checks each worker’s payment interval.</p></article>
+          <article class="panel next-card"><div class="panel-heading"><div><h2>Next payroll</h2><p>Earliest eligible payment</p></div><span class="metric-icon">◷</span></div><div class="next-date" id="nextDate">—</div><p id="nextDescription" class="sub"></p><div class="cycle"><span>Payment interval</span><strong id="intervalLabel">30 days</strong></div><div class="cycle"><span>Payroll trigger</span><strong>Manual</strong></div></article>
+        </div>
+      </section>
+      <section id="workers" class="panel section table-panel">
+        <div class="panel-heading"><div><h2>Workers</h2><p>Wallet addresses, configured salaries and payment eligibility.</p></div><div class="table-actions"><button class="button outline small" id="refresh">↻ Refresh</button><button data-action="add" class="button primary small">+ Add worker</button></div></div>
+        <div class="table-toolbar"><label class="search"><span>⌕</span><input id="searchWorkers" placeholder="Search wallet or name" aria-label="Search workers"></label><span class="muted" id="workerSummary"></span></div>
+        <div class="table-wrap"><table><thead><tr><th>Worker</th><th>Monthly salary</th><th>Next eligible</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="workerRows"></tbody></table></div>
+      </section>
+      <section id="activity" class="panel section"><div class="panel-heading"><div><h2>Activity</h2><p id="activityNote">Recent actions in this demo workspace.</p></div><button class="button outline small" id="exportActivity">↓ Export CSV</button></div><div class="activity-list" id="activityRows"></div></section>
+      <section id="settings" class="panel section"><div class="panel-heading"><div><h2>Contract settings</h2><p>Connect your Ethereum Sepolia deployment.</p></div></div>
+        <div class="settings-grid"><div><label for="contractAddress">Payroll contract address</label><input id="contractAddress" class="field" placeholder="0x…" autocomplete="off" spellcheck="false"><p class="notice">Use the address of a contract you deployed or reviewed. Your README lists <button type="button" class="inline-link" id="useOriginal">0x78e15f…329d8</button>, but the network and deployment are unverified.</p></div>
+        <div><label for="contractCycle">Contract payment interval</label><select id="contractCycle" class="field"><option value="2592000">Original contract · 30 days</option><option value="60">Quick-test contract · 60 seconds</option></select><p class="notice">This display setting must match your deployed contract. It cannot change the on-chain interval.</p></div></div>
+        <div class="settings-actions"><button id="activateLive" class="button primary">Connect on Sepolia</button><button id="activateDemo" class="button outline">Switch to demo</button><button id="resetDemo" class="button outline">Reset demo</button></div>
+        <div class="details"><div><span>Network</span><strong id="networkDetail">Local simulation</strong></div><div><span>Owner</span><strong id="ownerDetail">Demo employer</strong></div><div><span>Connected wallet</span><strong id="walletDetail">Not connected</strong></div><div><span>Contract</span><strong id="contractDetail">No deployment</strong></div></div>
+        <p class="notice">Live mode is restricted to Sepolia test ETH. The original contract has no withdrawal function and no payment events. Review it before any real use.</p>
+      </section>
+      <footer>SmartPay · Solidity Payroll <span>DEMONSTRATION PROJECT</span></footer>
+    </div>
+  </main>
+</div>
+<dialog id="actionDialog"><form id="actionForm"><div class="dialog-head"><div><p class="eyebrow" id="dialogKicker">PAYROLL</p><h2 id="dialogTitle"></h2></div><button class="icon-btn" id="closeDialog" type="button" aria-label="Close dialog">×</button></div><div id="dialogFields"></div><div id="dialogError" class="error" role="alert" hidden></div><div class="dialog-actions"><button type="button" id="cancelDialog" class="button outline">Cancel</button><button type="submit" id="confirmAction" class="button primary">Confirm</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
